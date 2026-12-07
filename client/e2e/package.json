@@ -1,0 +1,19 @@
+{
+  "name": "studyplan-e2e",
+  "private": true,
+  "type": "module",
+  "description": "선택: 실제 브라우저(Chrome)로 화면 흐름을 확인하는 점검 스크립트. 서버를 mock 모드로 켠 뒤 실행",
+  "scripts": {
+    "stage2": "node stage2-verify.mjs",
+    "stage3": "node stage3-timer-replan.mjs",
+    "accounts": "node accounts-flow.mjs",
+    "robust": "node robustness.mjs",
+    "all": "node stage2-verify.mjs && node stage3-timer-replan.mjs && node accounts-flow.mjs && node robustness.mjs && node persistence.mjs && node save-timing.mjs",
+    "persist": "node persistence.mjs",
+    "save": "node save-timing.mjs",
+    "capture": "node capture-readme.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

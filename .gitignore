@@ -1,0 +1,21 @@
+# ── 절대 올리지 않음 ──
+node_modules/
+.env
+.env.*
+!.env.example
+# 계정 저장 파일: 비밀번호 해시·개인 데이터
+server/storage/
+# 학교 게이트웨이 키 도구가 만드는 평문 키 파일 (혹시 같은 폴더에 두었을 때)
+mnu_gateway_key.txt
+
+# ── 다시 만들 수 있는 것 ──
+client/dist/
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# ── 실험 ──
+# logs/runs.jsonl 과 logs/cache/ 는 AI 협업 기록의 원본 증거이므로 커밋합니다.
+# mock·replay 실험은 실험 결과가 아님 → 저장소에서 제외 (live 결과만 experiments/ 에 남김)
+experiments/_mock/

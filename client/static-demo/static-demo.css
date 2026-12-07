@@ -1,0 +1,9 @@
+/* 정적 시연판 안내 띠 (앱 색 토큰을 그대로 사용) */
+#static-demo-banner {
+  position: sticky; top: 0; z-index: 1000;
+  padding: 8px 16px; font-size: 13px; line-height: 1.5; text-align: center;
+  background: #fff4e0; color: #5c3a00; border-bottom: 1px solid #e8c88a;
+}
+#static-demo-banner a { color: #1f4fb0; margin: 0 2px; }
+[data-theme="dark"] #static-demo-banner { background: #2c2213; color: #f2d7a6; border-color: #5a4420; }
+[data-theme="dark"] #static-demo-banner a { color: #9cc0ff; }

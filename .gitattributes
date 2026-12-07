@@ -1,0 +1,9 @@
+# Windows 에서 clone 해도 텍스트 파일 줄바꿈을 LF 로 유지한다.
+# 이유: data/demo-input.txt(샘플 문장)가 어떤 PC 에선 LF, 어떤 PC 에선 CRLF 가 되면 AI 에 보내는 문장이 달라져
+#       저장한 PC 와 재생하는 PC 의 replay(저장된 응답 재생) 캐시 키가 어긋날 수 있다. 화면의 "샘플 문장"에도 \r 이 섞인다.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.mp4 binary

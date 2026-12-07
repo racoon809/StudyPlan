@@ -1,0 +1,60 @@
+import puppeteer from 'puppeteer-core';
+import os from 'node:os'; const BASE = process.env.BASE ?? 'http://localhost:3001'; const OUT = process.env.OUT ?? os.tmpdir();
+const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 1000 });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type()==='error' && errs.push(m.text()));
+await p.evaluateOnNewDocument(() => { const o = Date.now; const off = Number(sessionStorage.getItem('off') || 0); window.__off = off; Date.now = () => o() + window.__off; });
+const plans = []; p.on('request', (r) => { if (r.url().endsWith('/api/plan')) plans.push(JSON.parse(r.postData())); });
+await p.goto(BASE, { waitUntil: 'networkidle0' });
+await p.evaluate(() => localStorage.clear());
+const w = (ms) => new Promise((r) => setTimeout(r, ms));
+const click = async (t, root='') => { const els = await p.$$(`xpath/${root||'/'}/button[contains(., '${t}')]`); if(!els.length) throw new Error('no button '+t); await els[0].evaluate((e) => e.click()); };
+const txt = async (sel) => (await p.$(sel)) ? (await p.$eval(sel, (e) => e.innerText.replace(/\s+/g,' '))) : '(없음)';
+const adv = async (min) => { await p.evaluate((m) => { window.__off += m * 60000; sessionStorage.setItem('off', window.__off); }, min); await w(1100); };
+const card2 = () => p.$$eval('.sum-card', (c) => c[1].innerText.replace(/\s+/g,' '));
+const shot = (n) => p.screenshot({ path: `${OUT}/stage3-timer-replan-${Date.now()}.png`, fullPage: true });
+
+await click('데모 과제'); await w(400);
+console.log('카드(처음):', await card2());
+const sel = await p.$('.timer select'); const opts = await p.$$eval('.timer select option', (o) => o.map((x) => [x.value, x.textContent]));
+const db = opts.find(([, t]) => t.includes('데이터베이스'))[0]; await sel.select(db);
+await click('시작', "//section[contains(@class,'timer')]/"); await adv(0.5);
+console.log('30초 측정 중 시계:', await txt('.timer-clock'), '| 카드:', await card2());
+await click('정지', "//section[contains(@class,'timer')]/"); await w(200);
+console.log('30초 정지 →', await p.$$eval('.timer .muted.small', (e) => e.map((x) => x.innerText).join(' / ')), '| 기록 수:', (await p.$$('.timer-recs li')).length);
+await click('시작', "//section[contains(@class,'timer')]/"); await adv(75);
+console.log('75분 측정 중:', await txt('.timer-clock'));
+await shot('running');
+// 새로고침해도 측정 유지
+await p.reload({ waitUntil: 'networkidle0' }); await w(500);
+console.log('새로고침 후 측정 유지:', await txt('.timer-what'));
+await click('정지', "//section[contains(@class,'timer')]/"); await w(200);
+console.log('정지 후 카드:', await card2(), '| 기록:', await txt('.timer-recs'));
+console.log('저장값:', await p.evaluate(() => localStorage.getItem('studyplan.timer.v1').slice(0, 120)));
+// 계획 생성 (mock retry-pass)
+await click('데모 과제'); await w(300);
+await p.evaluate(() => { document.querySelector('details.adv').open = true; });
+const sels = await p.$$('details.adv select'); await sels[sels.length - 1].select('retry-pass');
+await click('AI 학습 계획 생성'); await w(1500);
+console.log('\n생성 후 바:', (await txt('.vbar')).slice(0, 60));
+await click('실제 공부 반영해 다시 계획'); await w(300);
+console.log('재계획 창:', await txt('.dialog.replan .replan-table'));
+console.log('창 아래:', await txt('.replan-foot'));
+await shot('replan-dialog');
+await click('재계획 생성', "//div[contains(@class,'replan')]/"); await w(1500);
+const last = plans.at(-1);
+console.log('\n보낸 요청: 과제', last.tasks.map((t) => `${t.id}=${t.estimatedHours}`).join(' '), '| 오늘 예외', last.settings.overrides);
+console.log('재계획 바:', (await txt('.vbar')).slice(0, 90), '\n라벨:', await txt('.overlay-label'));
+console.log('카드1:', await p.$$eval('.sum-card', (c) => c[0].innerText.replace(/\s+/g,' ')));
+await shot('replanned');
+// 직접 수정 → 표시 + 완료 제외
+await click('실제 공부 반영해 다시 계획'); await w(300);
+const inp = await p.$('input[aria-label="알고리즘 과제 3 반영할 공부 시간"]'); await inp.click({ clickCount: 3 }); await inp.type('6'); await w(200);
+console.log('\n직접 수정 후:', await txt('.replan-foot'), '| 표시:', (await p.$$('.tag-edit')).length, '| 완료표시:', await txt('.done-tag'));
+await click('재계획 생성', "//div[contains(@class,'replan')]/"); await w(1500);
+console.log('보낸 과제:', plans.at(-1).tasks.map((t) => t.id).join(','), '| 라벨:', await txt('.overlay-label'), '| 바:', await txt('.vbar')); await shot('replan2');
+// 기록 삭제 · 전체 지우기 2단계
+await click('기록 전체 지우기'); await w(200); console.log('\n1차 클릭 후 버튼:', await txt('.timer-foot .btn.small'));
+await click('모두 지우기'); await w(200); console.log('지운 뒤 카드:', await card2(), '| 저장:', await p.evaluate(() => localStorage.getItem('studyplan.timer.v1')));
+console.log('\npageerrors:', errs);
+await b.close();

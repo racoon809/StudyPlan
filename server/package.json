@@ -1,0 +1,22 @@
+{
+  "name": "studyplan-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "test:llm": "node scripts/test-llm.js",
+    "check:demo": "node scripts/check-demo.js",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "plan": "node scripts/run-plan.js",
+    "mocks": "node scripts/make-mocks.js",
+    "exp": "node scripts/experiment.js",
+    "summarize": "node scripts/summarize.js"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.5",
+    "express": "^4.22.3"
+  }
+}

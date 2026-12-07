@@ -1,0 +1,53 @@
+{
+  "_comment": "시연·실험용 고정 입력. ①에서 사용자가 확인·수정을 마친 상태를 가정한다. today 를 고정해 재현성을 확보한다.",
+  "settings": {
+    "today": "2026-11-24",
+    "dailyHours": 4,
+    "overrides": {
+      "2026-11-29": 0,
+      "2026-12-03": 1
+    }
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "알고리즘 과제 3",
+      "type": "assignment",
+      "deadline": "2026-11-28",
+      "estimatedHours": 6,
+      "importance": 4
+    },
+    {
+      "id": "t2",
+      "title": "운영체제 기말고사",
+      "type": "exam",
+      "deadline": "2026-12-04",
+      "estimatedHours": 10,
+      "importance": 5
+    },
+    {
+      "id": "t3",
+      "title": "HCI 최종 보고서",
+      "type": "project",
+      "deadline": "2026-12-02",
+      "estimatedHours": 8,
+      "importance": 4
+    },
+    {
+      "id": "t4",
+      "title": "데이터베이스 퀴즈 준비",
+      "type": "exam",
+      "deadline": "2026-11-26",
+      "estimatedHours": 2,
+      "importance": 2
+    },
+    {
+      "id": "t5",
+      "title": "인공지능활용실습 최종 발표 준비",
+      "type": "project",
+      "deadline": "2026-12-08",
+      "estimatedHours": 12,
+      "importance": 5
+    }
+  ]
+}

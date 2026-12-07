@@ -1,0 +1,39 @@
+```json
+[
+  {
+    "title": "알고리즘 과제 3",
+    "type": "assignment",
+    "deadline": "2026-11-28",
+    "estimatedHours": 6,
+    "importance": null
+  },
+  {
+    "title": "운영체제 기말고사",
+    "type": "exam",
+    "deadline": "2026-12-04",
+    "estimatedHours": 10,
+    "importance": 5
+  },
+  {
+    "title": "HCI 최종 보고서",
+    "type": "project",
+    "deadline": "2026-12-02",
+    "estimatedHours": 8,
+    "importance": null
+  },
+  {
+    "title": "데이터베이스 퀴즈",
+    "type": "exam",
+    "deadline": "2026-11-26",
+    "estimatedHours": 2,
+    "importance": null
+  },
+  {
+    "title": "인공지능활용실습 최종 발표",
+    "type": "project",
+    "deadline": "2026-12-08",
+    "estimatedHours": 12,
+    "importance": null
+  }
+]
+```

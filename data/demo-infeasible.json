@@ -1,0 +1,26 @@
+{
+  "_comment": "사전 검사 INFEASIBLE 시연용. t1 은 11/25 마감 → 공부 가능일은 11/24 하루(4h)뿐인데 6h 필요.",
+  "settings": {
+    "today": "2026-11-24",
+    "dailyHours": 4,
+    "overrides": {}
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "알고리즘 과제 3",
+      "type": "assignment",
+      "deadline": "2026-11-25",
+      "estimatedHours": 6,
+      "importance": 4
+    },
+    {
+      "id": "t2",
+      "title": "운영체제 기말고사",
+      "type": "exam",
+      "deadline": "2026-12-04",
+      "estimatedHours": 10,
+      "importance": 5
+    }
+  ]
+}

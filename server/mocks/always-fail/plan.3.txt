@@ -1,0 +1,135 @@
+{
+  "days": [
+    {
+      "date": "2026-11-24",
+      "sessions": [
+        {
+          "taskId": "t4",
+          "hours": 2
+        },
+        {
+          "taskId": "t1",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "sessions": [
+        {
+          "taskId": "t1",
+          "hours": 2
+        },
+        {
+          "taskId": "t3",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "sessions": [
+        {
+          "taskId": "t1",
+          "hours": 2
+        },
+        {
+          "taskId": "t3",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "sessions": [
+        {
+          "taskId": "t3",
+          "hours": 2
+        },
+        {
+          "taskId": "t2",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "sessions": [
+        {
+          "taskId": "t3",
+          "hours": 2
+        },
+        {
+          "taskId": "t2",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "sessions": [
+        {
+          "taskId": "t2",
+          "hours": 2
+        },
+        {
+          "taskId": "t5",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "sessions": [
+        {
+          "taskId": "t2",
+          "hours": 2
+        },
+        {
+          "taskId": "t5",
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "sessions": [
+        {
+          "taskId": "t2",
+          "hours": 1
+        },
+        {
+          "taskId": "t5",
+          "hours": 3
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "sessions": [
+        {
+          "taskId": "t2",
+          "hours": 3
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "sessions": [
+        {
+          "taskId": "t5",
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "sessions": [
+        {
+          "taskId": "t5",
+          "hours": 1
+        }
+      ]
+    }
+  ]
+}

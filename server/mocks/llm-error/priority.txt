@@ -1,0 +1,1 @@
+__ERROR__: Gemini HTTP 429: Resource has been exhausted (mock)
