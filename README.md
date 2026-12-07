@@ -11,11 +11,17 @@
 | 교과목 | 인공지능활용실습 |
 | 프로젝트명 | 스터디 플랜(StudyPlan) |
 | 제출일 | 2026년 12월 7일 |
-| GitHub 저장소 | <https://github.com/racoon809/studyplan> |
-| 웹 배포 주소(정적 시연판) | <https://racoon809.github.io/studyplan/site/> (진입 페이지: <https://racoon809.github.io/studyplan/StudyPlan.html>) |
+| GitHub 저장소 | <https://github.com/racoon809/StudyPlan> |
+| 웹 배포 주소(정적 시연판) | <https://racoon809.github.io/StudyPlan/site/> (진입 페이지: <https://racoon809.github.io/StudyPlan/StudyPlan.html>) |
 | 바로 체험(API 키·서버 불필요) | 제출 ZIP의 [site/index.html](site/index.html), [StudyPlan.html](StudyPlan.html) 또는 [demo.html](demo.html)을 브라우저로 열기 |
 | 보고서 | 이 문서(`README.md`). 별도의 HTML 보고서는 두지 않았습니다. |
-| 시연영상 | [StudyPlan 시연영상](docs/media/studyplan-demo-mock.mp4) |
+| 시연영상 | [브라우저에서 재생](https://racoon809.github.io/StudyPlan/docs/media/studyplan-demo-mock.mp4) · [저장소의 영상 파일](docs/media/studyplan-demo-mock.mp4) (2분 33초, mock 고정 응답) |
+
+**시연영상 미리보기**
+
+[![StudyPlan 시연영상 미리보기(4배속)](docs/media/studyplan-demo-preview.gif)](https://racoon809.github.io/StudyPlan/docs/media/studyplan-demo-mock.mp4)
+
+*시연영상을 4배속으로 줄인 미리보기(GIF, 소리 없음)입니다. 이미지를 누르면 원본 시연영상이 브라우저에서 재생됩니다.*
 
 **핵심 요약**
 
@@ -392,13 +398,14 @@ studyplan/
 | 파일 크기 | 약 4.3MB |
 | 실행 모드 | mock 고정 응답 |
 | 영상 구성안 | [docs/demo-video.md](docs/demo-video.md) |
-| 웹에서 바로 재생 | <https://racoon809.github.io/studyplan/docs/media/studyplan-demo-mock.mp4> |
+| 웹에서 바로 재생 | <https://racoon809.github.io/StudyPlan/docs/media/studyplan-demo-mock.mp4> |
+| 미리보기 | [docs/media/studyplan-demo-preview.gif](docs/media/studyplan-demo-preview.gif) (원본 영상을 4배속·640px로 줄인 GIF, 약 3.4MB) |
 
-[![StudyPlan 시연영상 보기](docs/images/02-plan-passed.png)](docs/media/studyplan-demo-mock.mp4)
+[![StudyPlan 시연영상 미리보기(4배속)](docs/media/studyplan-demo-preview.gif)](https://racoon809.github.io/StudyPlan/docs/media/studyplan-demo-mock.mp4)
 
-*위 이미지를 클릭하면 시연영상 파일을 확인할 수 있습니다.*
+*시연영상 4배속 미리보기입니다. 이미지를 클릭하면 원본 시연영상(2분 33초)이 브라우저에서 재생됩니다.*
 
-시연영상과 같은 흐름은 [정적 시연판](https://racoon809.github.io/studyplan/site/)에서 직접 조작해 볼 수도 있습니다(5.4절).
+시연영상과 같은 흐름은 [정적 시연판](https://racoon809.github.io/StudyPlan/site/)에서 직접 조작해 볼 수도 있습니다(5.4절).
 
 GitHub 저장소에서 영상 파일을 직접 확인하거나, 위의 GitHub Pages 주소 또는 제출 ZIP의 `docs/media/studyplan-demo-mock.mp4` 파일을 브라우저나 동영상 플레이어로 열어 재생할 수 있습니다.
 
@@ -548,6 +555,60 @@ AI가 생성한 학습 계획은 월간 달력에 표시됩니다.
 
 색상은 CSS 토큰을 통해 관리하였으며, 두 화면 모드에서 글자의 가독성을 유지할 수 있도록 대비를 점검하였습니다.
 
+아래 (9)~(15)는 위 화면에서 다루지 않은 기능과 상태를 같은 방식(실제 애플리케이션, mock 모드)으로 추가 캡처한 화면입니다. 샘플 문장의 날짜가 데모 기준일(2026년 11월 24일)에 맞도록 캡처할 때 브라우저의 날짜를 11월 24일로 맞추었습니다(`client/e2e/capture-extra.mjs`).
+
+#### (9) 문장으로 일정 등록
+
+![문장으로 일정 등록 화면](docs/images/11-sentence-parse.png)
+
+'문장으로 입력 (AI)'에 평소 말하듯 일정을 적고 'AI로 표 만들기'를 누르면 과제명, 마감일, 예상 시간, 중요도를 표로 정리합니다.
+
+AI 응답을 그대로 확정하지 않고 코드가 각 값을 다시 검사합니다. 이 화면에서는 원문에 없는 'HCI 최종 보고서 8시간'을 AI가 추정한 값으로 표시하였고, 응답이 코드블록으로 감싸져 온 형식 경고도 함께 보여 줍니다.
+
+#### (10) 목록에서 확인·수정
+
+![과제 목록 확인 및 수정 화면](docs/images/12-task-table.png)
+
+AI가 정리한 결과는 초안이며, 사용자가 목록에서 확정한 값만 계획에 사용합니다. 확인이 필요한 칸(위의 예상 시간 8시간)은 노란색으로 표시되며, 기본 공부 시간과 날짜별 예외 시간도 이곳에서 설정합니다.
+
+#### (11) 우선순위와 판단 근거
+
+![우선순위와 판단 근거 화면](docs/images/13-priority-reason.png)
+
+AI가 제안한 우선순위와 근거 문장 아래에 코드가 가진 실제 마감일·예상 시간·중요도를 회색으로 함께 표시합니다.
+
+5번 과제의 근거는 "중요도 5"라고 설명하지만 실제 중요도는 3입니다. 이처럼 AI의 설명과 실제 입력값이 어긋나는 경우를 사용자가 바로 비교할 수 있도록 하였습니다(10.5절 ③).
+
+#### (12) 날짜 창
+
+![날짜 창](docs/images/14-day-dialog.png)
+
+달력에서 날짜를 누르면 그날의 공부 가능 시간, AI 학습 계획, 마감 일정을 확인하고 새 일정을 바로 추가할 수 있습니다.
+
+#### (13) 사전 검사: 계획 불가능
+
+![사전 검사 계획 불가능 화면](docs/images/15-infeasible.png)
+
+가용 시간이 처음부터 부족하면 AI를 호출하지 않고(AI 호출 0회) 어느 마감까지 몇 시간이 부족한지 안내합니다. 이 화면에서는 11월 25일까지 6시간이 필요하지만 가용 시간은 4시간이라 2시간이 부족합니다.
+
+#### (14) AI 호출 실패
+
+![AI 호출 실패 화면](docs/images/16-llm-error.png)
+
+API 호출 한도 초과(HTTP 429)나 네트워크 문제로 호출에 실패하면 검증 실패와 구분하여 'AI 호출 실패'로 표시합니다. 이 화면은 mock 시나리오로 호출 실패를 재현한 것입니다.
+
+#### (15) 로그인·회원가입
+
+![로그인 및 회원가입 창](docs/images/17-account-dialog.png)
+
+회원가입 없이도 모든 주요 기능을 사용할 수 있으며, 로그인하거나 가입할 때 이 브라우저에 저장된 비회원 데이터를 계정으로 합칠지 선택할 수 있습니다.
+
+#### (16) 정적 시연판
+
+![정적 시연판 실행화면](docs/images/10-static-demo.png)
+
+서버와 API 키 없이 웹 브라우저만으로 열리는 정적 시연판입니다. 화면 맨 위에 실제 AI 호출이 없다는 안내가 항상 표시됩니다(5.4절).
+
 ### 4.5 멘토 피드백 반영 및 화면 개선
 
 개발 과정에서 멘토님께 받은 피드백을 바탕으로 기능의 배치와 정보 전달 방식을 개선하였습니다.
@@ -576,14 +637,14 @@ AI가 생성한 학습 계획은 월간 달력에 표시됩니다.
 
 프로젝트의 전체 소스 코드와 테스트 코드, 개발 과정에서 작성한 문서, 시연영상 및 실행화면을 GitHub 저장소를 통해 확인할 수 있도록 구성하였습니다.
 
-- **GitHub 저장소 주소:** <https://github.com/racoon809/studyplan>
-- **웹 배포 주소(정적 시연판):** <https://racoon809.github.io/studyplan/site/>
-- **진입 페이지:** <https://racoon809.github.io/studyplan/StudyPlan.html> (열면 정적 시연판으로 이동)
-- **시연영상:** <https://racoon809.github.io/studyplan/docs/media/studyplan-demo-mock.mp4>
+- **GitHub 저장소 주소:** <https://github.com/racoon809/StudyPlan>
+- **웹 배포 주소(정적 시연판):** <https://racoon809.github.io/StudyPlan/site/>
+- **진입 페이지:** <https://racoon809.github.io/StudyPlan/StudyPlan.html> (열면 정적 시연판으로 이동)
+- **시연영상:** <https://racoon809.github.io/StudyPlan/docs/media/studyplan-demo-mock.mp4>
 
-웹 배포 주소는 GitHub Pages(main 브랜치, 루트 폴더)를 통해 저장소의 `site/index.html`을 그대로 제공하는 주소입니다. 저장소 루트의 `StudyPlan.html`과 `demo.html`은 모두 정적 시연판으로 이동하는 진입 페이지입니다. 저장소 루트에 `index.html`을 두지 않았으므로 루트 주소(`https://racoon809.github.io/studyplan/`)만으로는 페이지가 열리지 않으며, 위의 `site/` 또는 `StudyPlan.html` 주소로 접속해야 합니다. 또한 `.nojekyll` 파일을 두어 GitHub Pages가 파일을 변환하지 않고 그대로 제공하도록 하였습니다.
+웹 배포 주소는 GitHub Pages(main 브랜치, 루트 폴더)를 통해 저장소의 `site/index.html`을 그대로 제공하는 주소입니다. 저장소 루트의 `StudyPlan.html`과 `demo.html`은 모두 정적 시연판으로 이동하는 진입 페이지입니다. 저장소 루트에 `index.html`을 두지 않았으므로 루트 주소(`https://racoon809.github.io/StudyPlan/`)만으로는 페이지가 열리지 않으며, 위의 `site/` 또는 `StudyPlan.html` 주소로 접속해야 합니다. 또한 `.nojekyll` 파일을 두어 GitHub Pages가 파일을 변환하지 않고 그대로 제공하도록 하였습니다.
 
-저장소 이름이 `studyplan`이 아닌 경우에는 `README.md`, `StudyPlan.html`, `demo.html`, `client/static-demo/mock-api.js`(정적 시연판 상단 안내 띠의 링크), `docs/submission-checklist.md`에 있는 `racoon809/studyplan` 및 `racoon809.github.io/studyplan`을 실제 저장소 이름으로 수정해야 합니다. `mock-api.js`를 수정한 경우에는 5.4절의 순서대로 정적 시연판을 다시 빌드해야 합니다.
+저장소 이름은 `StudyPlan`이며, GitHub Pages 주소도 이 이름(대소문자 포함)을 그대로 사용합니다. 저장소 이름을 바꾸는 경우에는 `README.md`, `StudyPlan.html`, `demo.html`, `client/static-demo/mock-api.js`(정적 시연판 상단 안내 띠의 링크), `docs/submission-checklist.md`에 있는 `racoon809/StudyPlan` 및 `racoon809.github.io/StudyPlan`을 실제 저장소 이름으로 수정해야 합니다. `mock-api.js`를 수정한 경우에는 5.4절의 순서대로 정적 시연판을 다시 빌드해야 합니다.
 
 ### 5.2 보고서와 웹에서 확인하는 방법
 
@@ -612,7 +673,7 @@ GitHub Pages에 공개되는 것은 정적 시연판(`site/index.html`)과 진�
 
 | 항목 | 내용 |
 |---|---|
-| 웹 주소 | <https://racoon809.github.io/studyplan/site/> |
+| 웹 주소 | <https://racoon809.github.io/StudyPlan/site/> |
 | 로컬 실행 | 제출 ZIP의 `studyplan/site/index.html`(또는 루트의 `demo.html`)을 더블클릭하여 브라우저로 열기 |
 | 필요한 것 | 웹 브라우저만 필요합니다. 서버, Node.js, API 키, 인터넷 연결이 필요하지 않습니다. |
 | 체험 가능 기능 | 데모 과제, 직접 입력한 과제·문장, AI 학습 계획 생성, 검증 상세 및 '바뀐 곳', 순공부 타이머, 재계획, 라이트·다크 모드 |

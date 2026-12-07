@@ -58,7 +58,7 @@ Select-String -Path README.md,docs\*.md -Pattern "〈기입" -Encoding UTF8     
 - 저장소 오른쪽 **About** → Description 예: `AI가 짜고 코드가 검사하는 학습 계획 — LLM 계획 검증·재요청 루프 (인공지능활용실습 개인 텀프로젝트)` · Topics 예: `llm` `gemini` `validation` `react` `express`
 - [ ] 저장소가 **Public** 인지, 또는 교수님 계정에 접근 권한이 있는지 확인했다
 - 최종본이 **기본 브랜치(main)** 에 있어야 첫 화면에 보인다 (4절 6번)
-- About 오른쪽 톱니 → Website 칸에 `https://racoon809.github.io/studyplan/site/` 를 넣으면 저장소 첫 화면에서 정적 시연판으로 바로 갈 수 있다 (4절 7번 뒤)
+- About 오른쪽 톱니 → Website 칸에 `https://racoon809.github.io/StudyPlan/site/` 를 넣으면 저장소 첫 화면에서 정적 시연판으로 바로 갈 수 있다 (4절 7번 뒤)
 
 ## 4. 푸시 절차 (Windows PowerShell, 저장소 맨 위에서)
 
@@ -74,7 +74,7 @@ Select-String -Path README.md,docs\*.md -Pattern "〈기입" -Encoding UTF8     
 | 4 | 실측값·'내 판단'·영상 링크·캡처 기입 커밋 | `git add README.md docs` → `git commit -m "docs: live 실측값·내 판단·시연 영상 기입"` | 1절 검색 결과 0 |
 | 5 | 푸시 직전 점검 (지금 파일 + 지난 커밋 전체) | 아래 "5번 명령" 두 줄 | 첫 줄 "문제 없음", 둘째 줄 **아무것도 출력 안 됨**일 때만 다음 단계 |
 | 6 | 기본 브랜치에 반영 후 푸시 | `git remote -v` → `git switch main` → `git merge --ff-only final-submission` → `git push origin main` | GitHub 첫 화면에 새 README·그림이 보이고 `.env`·`server/storage/` 가 없음. 기본 브랜치 이름이 `master` 등이면 그 이름으로. 바로 합치기가 안 되면(`--ff-only` 실패) GitHub 에서 작업 브랜치를 올려 Pull Request 로 합친다 |
-| 7 | GitHub Pages 켜기와 확인 | 저장소 Settings → Pages → Source "Deploy from a branch" → Branch `main` / `/(root)` → Save. Actions 탭의 "pages build and deployment" 가 초록으로 끝날 때까지 1~3분 기다림 | 시크릿 창에서 `https://racoon809.github.io/studyplan/StudyPlan.html` → 정적 시연판 `site/index.html` 로 넘어감(루트 `index.html` 이 없으므로 `https://racoon809.github.io/studyplan/` 만으로는 열리지 않는 것이 정상), `https://racoon809.github.io/studyplan/docs/media/studyplan-demo-mock.mp4` 영상 재생, 시연판 상단 안내 띠의 README·시연영상 링크가 열림. `https://racoon809.github.io/studyplan/site/` 정적 시연판(또는 `/demo.html`)에서 데모 과제 → AI 학습 계획 생성 → "1차 위반 3 → 재요청 → 2차 통과" 확인. 저장소가 Public 이어야 무료 계정에서 Pages 가 켜진다 |
+| 7 | GitHub Pages 켜기와 확인 | 저장소 Settings → Pages → Source "Deploy from a branch" → Branch `main` / `/(root)` → Save. Actions 탭의 "pages build and deployment" 가 초록으로 끝날 때까지 1~3분 기다림 | 시크릿 창에서 `https://racoon809.github.io/StudyPlan/StudyPlan.html` → 정적 시연판 `site/index.html` 로 넘어감(루트 `index.html` 이 없으므로 `https://racoon809.github.io/StudyPlan/` 만으로는 열리지 않는 것이 정상), `https://racoon809.github.io/StudyPlan/docs/media/studyplan-demo-mock.mp4` 영상 재생, 시연판 상단 안내 띠의 README·시연영상 링크가 열림. `https://racoon809.github.io/StudyPlan/site/` 정적 시연판(또는 `/demo.html`)에서 데모 과제 → AI 학습 계획 생성 → "1차 위반 3 → 재요청 → 2차 통과" 확인. 저장소가 Public 이어야 무료 계정에서 Pages 가 켜진다 |
 
 5번 명령 (복사해서 그대로 실행):
 

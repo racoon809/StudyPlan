@@ -95,7 +95,7 @@ function banner() {
   bar.id = 'static-demo-banner';
   bar.setAttribute('role', 'note');
   bar.innerHTML = '<b>정적 시연판 · 실제 AI 호출 없음</b> · 서버와 Gemini API 없이 브라우저에서 동작합니다. 데모 과제는 <b>mock 고정 응답</b>, 직접 입력한 과제·문장과 재계획은 <b>내장 시뮬레이션</b>(1차에 일부러 위반 → 재요청 시 수정)으로 응답하며, 검증기 R1~R5와 재요청은 실제 코드로 실행됩니다. 실험 결과가 아니며, 계정 기능은 사용할 수 없고 데이터는 이 브라우저에만 저장됩니다. '
-    + '<a href="https://github.com/racoon809/studyplan#readme">보고서(README)</a> · <a href="../docs/media/studyplan-demo-mock.mp4">시연영상</a> · <a href="https://github.com/racoon809/studyplan">GitHub</a>';
+    + '<a href="https://github.com/racoon809/StudyPlan#readme">보고서(README)</a> · <a href="../docs/media/studyplan-demo-mock.mp4">시연영상</a> · <a href="https://github.com/racoon809/StudyPlan">GitHub</a>';
   document.body.prepend(bar);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else banner();

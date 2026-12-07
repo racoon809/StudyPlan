@@ -39,6 +39,8 @@ SCENARIO=none npm run capture                         # 서버를 live/replay �
 # Windows: $env:SCENARIO="none"; npm run capture
 ```
 
+추가 화면(문장 입력·목록·우선순위 근거·날짜 창·사전 검사 불가능·호출 실패·로그인 창, `docs/images/11~17-*.png`)은 `npm run capture:extra` 로 찍는다. 샘플 문장의 날짜가 데모 기준일(2026-11-24)에 맞도록 브라우저 날짜를 그날로 맞춘 뒤 캡처한다.
+
 | 환경 변수 | 뜻 |
 |---|---|
 | `SCENARIO` | mock 시나리오 (기본 `retry-pass`, `none` = 고르지 않음) |
