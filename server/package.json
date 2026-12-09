@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node scripts/test.mjs",
     "test:llm": "node scripts/test-llm.js",
+    "verify:gemini": "node scripts/verify-gemini.js",
     "check:demo": "node scripts/check-demo.js",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",

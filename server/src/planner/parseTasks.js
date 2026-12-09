@@ -7,9 +7,11 @@ import { isHalfHourPos, isPlainObject } from '../validator/rules.js';
 import { isValidDate, compareDate } from '../utils/date.js';
 
 const TYPES = ['assignment', 'exam', 'project'];
+export const MAX_PARSE_TEXT = 3000;   // [보완] 자연어 입력 상한 (본문 200KB 제한만으로는 프롬프트가 너무 커질 수 있음)
 
 export async function parseTasks({ text, today, promptVersion = 'v1', mode, mock }) {
   if (typeof text !== 'string' || text.trim() === '') return { status: 'INVALID_INPUT', errors: [{ field: 'text', message: '입력 문장이 비어 있습니다' }] };
+  if (text.length > MAX_PARSE_TEXT) return { status: 'INVALID_INPUT', errors: [{ field: 'text', message: `입력 문장은 ${MAX_PARSE_TEXT}자 이하로 입력하세요 (현재 ${text.length}자)` }] };
   if (!isValidDate(today)) return { status: 'INVALID_INPUT', errors: [{ field: 'today', message: `today 형식 오류: ${today}` }] };
 
   const prompt = parsePrompts[promptVersion]?.build({ today, text });

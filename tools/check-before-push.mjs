@@ -28,6 +28,8 @@ const BAD_PATH = [
 ];
 const BAD_TEXT = [
   [/AIza[0-9A-Za-z_-]{35}/, 'Google/Gemini API 키'],
+  // [보완 2026-12] 2026-05-28 이후 AI Studio 새 키는 'AQ.' 로 시작하는 인증 키(auth key) 형식
+  [/\bAQ\.[0-9A-Za-z_-]{20,}/, 'Gemini API 키 (AQ. 인증 키)'],
   [/sk-ant-[A-Za-z0-9_-]{20,}/, 'Anthropic API 키'],
   [/GEMINI_API_KEY\s*=\s*["']?[A-Za-z0-9_-]{20,}/, 'GEMINI_API_KEY 값'],
   [/scrypt\$\d+\$[A-Za-z0-9+/=]{16,}\$/, '비밀번호 해시'],

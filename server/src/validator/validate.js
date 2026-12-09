@@ -12,6 +12,9 @@ import {
   checkAfterDeadline, checkDailyOver, checkHoursMismatch, checkPastDate, checkUnknownTask,
 } from './rules.js';
 
+export const MAX_PLAN_TASKS = 50;   // [보완] 계획 1회에 넣을 수 있는 과제 수
+export const MAX_TITLE = 100;       // [보완] 계정 저장(doc.js LIMITS.title)과 같은 값
+
 // ════════════════════════════════════════════════════════
 // 1. 입력 검사 (INVALID_INPUT)
 //    사전 검사·EDF 증명의 "전제 조건"을 여기서 강제한다.
@@ -46,6 +49,11 @@ export function validateInput(tasks, settings) {
     err('tasks', '과제가 1개 이상 필요합니다');
     return { ok: false, errors };
   }
+  // [보완] 상한: 과제 수·제목 길이가 끝없이 크면 프롬프트가 커져 비용·응답 시간이 늘고, 긴 제목에 지시문을 숨길 여지도 커진다
+  if (tasks.length > MAX_PLAN_TASKS) {
+    err('tasks', `과제는 한 번에 최대 ${MAX_PLAN_TASKS}개까지 계획할 수 있습니다 (현재 ${tasks.length}개)`);
+    return { ok: false, errors };
+  }
   const seen = new Set();
   tasks.forEach((t, i) => {
     const where = `tasks[${i}]`;
@@ -56,6 +64,7 @@ export function validateInput(tasks, settings) {
     else seen.add(id);
 
     if (typeof t.title !== 'string' || t.title.trim() === '') err(`${where}.title`, '과제명이 비어 있습니다', id);
+    else if (t.title.length > MAX_TITLE) err(`${where}.title`, `과제명은 ${MAX_TITLE}자 이하로 입력하세요`, id);
     if (!isValidDate(t.deadline)) {
       err(`${where}.deadline`, `마감일 형식 오류: ${t.deadline}`, id);
     } else if (isValidDate(settings.today) && compareDate(t.deadline, settings.today) < 0) {

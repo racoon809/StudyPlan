@@ -66,9 +66,10 @@ export async function callLLM({
 
   let result = null;
   let error = null;
+  const retryLog = [];   // [보완] 일시 오류로 다시 보낸 기록 (로그에 남김)
   try {
     if (mode === 'mock') result = await fromMock(mockName ?? purpose);
-    else if (mode === 'live') result = await callGemini(request);
+    else if (mode === 'live') result = await withTransientRetry(() => callGemini(request), retryLog);
     else if (mode === 'replay') result = await fromCacheOrLive(request, cacheSalt);
     else throw new Error(`알 수 없는 LLM_MODE: ${mode}`);
   } catch (e) {
@@ -88,6 +89,7 @@ export async function callLLM({
     usage: result?.usage ?? null,
     latencyMs: Date.now() - started,
     error,
+    ...(retryLog.length && { transientRetries: retryLog }),
     ...meta,
   });
 
@@ -116,9 +118,12 @@ async function callGemini({ model, system, user, jsonMode, temperature }) {
   });
 
   if (!res.ok) {
-    // 429 = 호출 한도 초과, 400 = 요청 형식/모델명 오류, 403 = 키 권한 문제
-    const detail = (await res.text()).slice(0, 300);
-    throw new Error(`Gemini HTTP ${res.status}: ${detail}`);
+    // 429 = 호출 한도 초과, 400 = 요청 형식 오류, 401/403 = 키 문제, 404 = 모델명 오류, 500/503 = 서버 일시 장애
+    const raw = await res.text();
+    const err = new Error(`Gemini HTTP ${res.status}: ${raw.slice(0, 300)}`);
+    err.status = res.status;                                   // [보완] 재시도 판단에 쓰려고 상태 코드를 붙인다
+    err.retryAfterMs = retryAfterMs(res.headers.get('retry-after'), raw);
+    throw err;
   }
 
   const data = await res.json();
@@ -131,6 +136,42 @@ async function callGemini({ model, system, user, jsonMode, temperature }) {
   return { text, usage: data.usageMetadata ?? null, source: 'live' };
 }
 
+// ── [보완 2026-12] 일시 오류 재시도 ─────────────────────────────
+// 재요청은 두 종류다. 섞으면 안 된다.
+//   ① 호출 자체가 실패 (429·500·503·시간 초과) → 같은 요청을 "잠시 뒤 그대로" 다시 보낸다  ← 여기
+//   ② 답은 왔는데 규칙 위반 (R1~R5)            → 위반 내용을 알려 주며 "고쳐 달라"고 다시 보낸다 ← planner/loop.js
+// ①은 시도 횟수(maxPlanAttempts)에 넣지 않는다. 같은 요청을 다시 보낸 것일 뿐, AI가 새로 판단한 결과가 아니기 때문.
+const RETRYABLE = new Set([429, 500, 502, 503, 504]);
+const MAX_WAIT_MS = 20_000;   // 이보다 오래 기다리라는 429 = 분당 한도가 아니라 하루 한도일 가능성 → 바로 실패
+
+export async function withTransientRetry(fn, log = [], {
+  retries = Number(process.env.LLM_TRANSIENT_RETRIES ?? 2),
+  baseMs = Number(process.env.LLM_RETRY_BASE_MS ?? 1000),
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+} = {}) {
+  for (let i = 0; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const timeout = e.name === 'TimeoutError' || e.name === 'AbortError';
+      const network = e.name === 'TypeError';          // fetch 가 연결 자체를 못 하면 TypeError
+      const retryable = timeout || network || RETRYABLE.has(e.status);
+      // 지수 백오프 + 지터: 1초·2초·4초… 에 0~30% 를 더해 여러 요청이 같은 순간에 몰리지 않게
+      const wait = e.retryAfterMs ?? Math.round(baseMs * 2 ** i * (1 + Math.random() * 0.3));
+      if (!retryable || i >= retries || wait > MAX_WAIT_MS) throw e;
+      log.push({ try: i + 1, status: e.status ?? e.name, waitMs: wait });
+      await sleep(wait);
+    }
+  }
+}
+
+// 서버가 알려 준 대기 시간: Retry-After 헤더(초) 또는 본문 RetryInfo.retryDelay("12s")
+export function retryAfterMs(header, body = '') {
+  if (header && /^\d+$/.test(header)) return Number(header) * 1000;
+  const m = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(body);
+  return m ? Math.ceil(Number(m[1]) * 1000) : undefined;
+}
+
 // 같은 요청(모델+프롬프트+설정)이면 같은 키 → 시연 때 동일 응답 재생
 async function fromCacheOrLive(request, salt) {
   // REPLAY_TAG: "테이크" 이름. 테이크마다 따로 저장해 두고, 재생할 테이크를 고른다 (시연 영상용)
@@ -141,7 +182,7 @@ async function fromCacheOrLive(request, salt) {
     const cached = JSON.parse(await fs.readFile(file, 'utf8'));
     return { ...cached, source: 'cache' };
   } catch {
-    const live = await callGemini(request);
+    const live = await withTransientRetry(() => callGemini(request));
     await fs.mkdir(CACHE_DIR, { recursive: true });
     await fs.writeFile(file, JSON.stringify({ text: live.text, usage: live.usage }, null, 2));
     return live;

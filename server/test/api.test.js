@@ -81,9 +81,12 @@ test('POST /api/check: AI 없이 FEASIBLE / INFEASIBLE / INVALID_INPUT', async (
 });
 
 test('POST /api/plan: replay 모드 요청을 받아 llm 으로 전달 (캐시 없고 키 없음 → LLM_ERROR 로 안전하게 실패)', async () => {
+  // [보완] 서버가 replay 이상일 때만 브라우저의 replay 요청을 받는다 → 이 테스트에서만 서버 모드를 replay 로
   const saved = process.env.GEMINI_API_KEY; delete process.env.GEMINI_API_KEY;
+  const savedMode = process.env.LLM_MODE; process.env.LLM_MODE = 'replay';
   const { http, body } = await post('/api/plan', { ...demo, options: { mode: 'replay', promptVersion: 'v2' } });
   if (saved) process.env.GEMINI_API_KEY = saved;
+  if (savedMode === undefined) delete process.env.LLM_MODE; else process.env.LLM_MODE = savedMode;
   assert.equal(body.status, 'LLM_ERROR');
   assert.equal(http, 502);
   assert.match(body.message, /GEMINI_API_KEY/);
